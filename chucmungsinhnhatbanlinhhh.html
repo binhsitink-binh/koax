@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8dff2" />
+  <meta name="description" content="Một món quà sinh nhật nhỏ dành cho Linh." />
+  <title>Happy Birthday Linh ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+    :root {
+      --pink: #f6cde9;
+      --pink-deep: #e99bcf;
+      --lavender: #d9c9f6;
+      --ink: #252044;
+      --muted: #8b7899;
+      --white: rgba(255,255,255,.82);
+      --shadow: 0 24px 70px rgba(123, 82, 143, .16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 17% 20%, rgba(255,255,255,.92), transparent 26%),
+        radial-gradient(ellipse at 85% 36%, rgba(255,255,255,.75), transparent 24%),
+        linear-gradient(135deg, #ffe8f7 0%, #f5d5f0 48%, #e9dcff 100%);
+      min-height: 100vh;
+    }
+
+    button { font: inherit; }
+    .ambient {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(2px);
+      background: rgba(255,255,255,.32); box-shadow: 0 0 70px rgba(255,255,255,.48);
+      animation: drift 11s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 210px; height: 210px; left: -70px; top: 13%; }
+    .orb.two { width: 290px; height: 290px; right: -110px; top: 42%; animation-delay: -4s; }
+    .orb.three { width: 150px; height: 150px; left: 29%; bottom: -75px; animation-delay: -7s; }
+    @keyframes drift { to { transform: translate3d(25px,-22px,0) scale(1.08); } }
+
+    .sparkle {
+      position: fixed; width: 5px; height: 5px; border-radius: 50%;
+      background: white; box-shadow: 0 0 12px 3px rgba(255,255,255,.9);
+      opacity: .7; pointer-events: none; z-index: 0;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.65); } 50% { opacity: .9; transform: scale(1.3); } }
+
+    .screen {
+      position: relative; z-index: 1; min-height: 100svh; width: 100%;
+      display: none; align-items: center; justify-content: center;
+      padding: 34px 20px;
+    }
+    .screen.active { display: flex; animation: screenIn .8s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes screenIn { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+
+    /* Password screen */
+    .login-card {
+      width: min(760px, 100%); display: grid; grid-template-columns: 270px 1fr;
+      gap: 29px; align-items: center; padding: 23px;
+      background: rgba(255,255,255,.79); border: 1px solid rgba(255,255,255,.92);
+      border-radius: 25px; box-shadow: var(--shadow); backdrop-filter: blur(18px);
+    }
+    .photo-wrap { position: relative; height: 330px; overflow: hidden; border-radius: 17px; background: #ead8df; }
+    .photo-wrap::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.45); border-radius: inherit; pointer-events: none; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+    .photo-caption {
+      position: absolute; left: 13px; bottom: 13px; z-index: 1;
+      padding: 7px 12px; color: #fff; border-radius: 999px;
+      background: rgba(55,36,57,.33); backdrop-filter: blur(8px);
+      font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+    }
+    .keypad-area { padding: 12px 17px 12px 0; text-align: center; }
+    .eyebrow { color: #c78eae; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .login-title { margin: 9px 0 5px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3.3vw, 30px); color: #49385f; }
+    .login-sub { margin: 0 0 17px; color: #a28da9; font-size: 12px; }
+    .password-display {
+      height: 48px; width: min(270px, 100%); margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center; gap: 13px;
+      border: 1px solid #f0d7e9; border-radius: 13px;
+      background: linear-gradient(180deg, #fff9fd, #fff2fa);
+      color: #a85e91; letter-spacing: .2em; font-size: 19px; font-weight: 800;
+      box-shadow: inset 0 2px 5px rgba(177,116,158,.05);
+    }
+    .password-display.error { animation: shake .32s ease; border-color: #e99aa7; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+    .keypad { width: min(270px, 100%); margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key {
+      min-height: 43px; border: 1px solid rgba(236,206,228,.8); border-radius: 11px;
+      color: #8b5b7c; background: rgba(255,255,255,.82); cursor: pointer;
+      font-size: 14px; font-weight: 700; transition: .2s ease;
+      box-shadow: 0 3px 9px rgba(154,105,142,.055);
+    }
+    .key:hover { transform: translateY(-2px); background: #fff; border-color: #dfacd0; box-shadow: 0 7px 15px rgba(154,105,142,.12); }
+    .key:active { transform: scale(.96); }
+    .key.action { color: #b180a5; background: #fff5fb; }
+    .key.enter { color: white; border-color: transparent; background: linear-gradient(135deg, #d996c5, #b99bdf); }
+    .key.enter:hover { filter: brightness(1.04); }
+    .login-message { height: 18px; margin-top: 11px; color: #bb719f; font-size: 11px; }
+    .tiny-note { color: #baa8bf; font-size: 10px; margin-top: 1px; }
+
+    /* Midnight clock */
+    .clock-content { width: min(900px, 100%); text-align: center; }
+    .clock-date {
+      margin: 0 0 31px; font-size: clamp(16px, 2.4vw, 25px); font-weight: 800;
+      color: #252b71; text-shadow: 0 2px 0 rgba(255,255,255,.35);
+    }
+    .clock-frame {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: min(520px, 92vw); padding: 8px 23px 17px;
+      border: 2px solid rgba(148,112,158,.42); background: rgba(255,239,251,.62);
+      box-shadow: 0 4px 8px rgba(80,48,98,.2), inset 0 0 0 5px rgba(255,255,255,.22);
+      color: #080710; font-size: clamp(68px, 13vw, 148px); line-height: 1;
+      font-weight: 800; letter-spacing: -.075em; font-variant-numeric: tabular-nums;
+      text-shadow: 0 3px 0 rgba(0,0,0,.025); transform-origin: center;
+    }
+    .clock-frame.tick { animation: tick .12s ease; }
+    @keyframes tick { 50% { transform: scale(1.015); } }
+    .clock-caption { margin-top: 24px; color: #816b9d; font-size: 13px; letter-spacing: .06em; }
+    .clock-line { width: min(310px, 74vw); height: 3px; margin: 18px auto 0; border-radius: 9px; background: rgba(255,255,255,.48); overflow: hidden; }
+    .clock-line span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #e8a4d1, #a99ce5); box-shadow: 0 0 10px #d59cd5; }
+    .clock-line span.run { animation: fillLine 7.5s linear forwards; }
+    @keyframes fillLine { to { width: 100%; } }
+    .clock-fade { animation: midnightFlash 1s ease both; }
+    @keyframes midnightFlash { 40% { transform: scale(1.06); filter: brightness(1.3); } 100% { transform: scale(.95); opacity: 0; } }
+
+    /* Birthday cake */
+    .birthday-content { width: min(850px, 100%); text-align: center; }
+    .birthday-kicker { margin: 0 0 7px; color: #b57da8; font-size: 11px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+    .birthday-title { margin: 0; color: #453259; font: 800 clamp(34px, 6vw, 56px)/1.12 'Playfair Display', Georgia, serif; }
+    .birthday-subtitle { margin: 11px 0 0; color: #927c9d; font-size: 14px; }
+    .cake-scene { height: 340px; display: flex; align-items: center; justify-content: center; position: relative; margin: 8px auto 0; }
+    .cake-glow { position: absolute; width: 310px; height: 210px; border-radius: 50%; background: rgba(255,255,255,.52); filter: blur(35px); }
+    .cake-svg { position: relative; width: min(500px, 95vw); max-height: 340px; overflow: visible; filter: drop-shadow(0 18px 18px rgba(127,80,129,.16)); animation: cakeFloat 4s ease-in-out infinite; }
+    @keyframes cakeFloat { 0%,100% { transform: translateY(4px); } 50% { transform: translateY(-5px); } }
+    .flame { transform-box: fill-box; transform-origin: center bottom; animation: flame 0.72s ease-in-out infinite alternate; transition: opacity .45s, transform .45s; }
+    @keyframes flame { from { transform: rotate(-5deg) scale(.92); } to { transform: rotate(5deg) scale(1.08); } }
+    .candles-out .flame { opacity: 0; transform: translateY(10px) scale(.1); animation: none; }
+    .smoke { opacity: 0; }
+    .candles-out .smoke { animation: smokeUp 1.2s ease-out forwards; }
+    @keyframes smokeUp { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 25% { opacity: .65; } 100% { opacity: 0; transform: translateY(-27px) scale(1.5); } }
+    .blow-button, .open-letter, .restart-button {
+      border: 0; cursor: pointer; border-radius: 999px; padding: 14px 25px;
+      color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .02em;
+      background: linear-gradient(135deg, #d98fbe, #a995dc); box-shadow: 0 10px 23px rgba(174,124,181,.25);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+    .blow-button:hover, .open-letter:hover, .restart-button:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(174,124,181,.32); filter: brightness(1.04); }
+    .blow-button:active, .open-letter:active, .restart-button:active { transform: scale(.97); }
+    .blow-hint { margin: 11px 0 0; color: #997f9f; font-size: 12px; }
+    .blow-hint strong { color: #b36e9e; }
+    .cake-after { display: none; margin: 17px auto 0; animation: screenIn .75s ease both; }
+    .cake-after.show { display: block; }
+    .wish-line { color: #835d8d; font: 700 20px 'Playfair Display', Georgia, serif; margin: 0 0 15px; }
+
+    /* Envelope and letter */
+    .letter-section { display: none; margin: 23px auto 0; width: min(580px, 100%); animation: screenIn .8s ease both; }
+    .letter-section.show { display: block; }
+    .envelope {
+      width: 116px; height: 78px; margin: 0 auto 12px; position: relative;
+      border-radius: 8px; background: linear-gradient(145deg, #efb8d8, #d79bc9);
+      box-shadow: 0 10px 25px rgba(145,91,135,.2); cursor: pointer;
+      transition: transform .25s;
+    }
+    .envelope:hover { transform: translateY(-4px) rotate(-2deg); }
+    .envelope::before { content: ''; position: absolute; inset: 0; background: #f8d5e9; clip-path: polygon(0 0,50% 58%,100% 0); border-radius: 8px 8px 0 0; }
+    .envelope::after { content: '♡'; position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); color: #b66d9d; font-size: 23px; }
+    .open-letter { padding: 11px 22px; font-size: 12px; }
+    .letter {
+      display: none; position: relative; margin: 18px auto 0; padding: 29px clamp(20px, 5vw, 42px);
+      text-align: left; color: #66546f; border: 1px solid rgba(226,195,220,.9); border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,248,253,.95));
+      box-shadow: 0 16px 44px rgba(126,82,136,.13); transform-origin: top center;
+    }
+    .letter.open { display: block; animation: letterOpen .85s cubic-bezier(.2,.85,.2,1) both; }
+    @keyframes letterOpen { from { opacity: 0; transform: perspective(700px) rotateX(-17deg) translateY(-13px); } to { opacity: 1; transform: none; } }
+    .letter::before { content: '✦'; position: absolute; top: 14px; right: 19px; color: #e1a4ca; font-size: 20px; }
+    .letter-date { color: #c18aae; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .letter h2 { margin: 9px 0 15px; color: #80547e; font: 700 26px 'Playfair Display', Georgia, serif; }
+    .letter p { font-size: 13px; line-height: 1.9; margin: 0 0 12px; }
+    .letter-sign { margin-top: 18px !important; text-align: right; color: #a86d98; font-weight: 700; }
+    .restart-button { margin-top: 18px; padding: 10px 19px; background: rgba(255,255,255,.62); color: #97709b; border: 1px solid rgba(205,165,202,.65); box-shadow: none; }
+
+    .confetti-piece {
+      position: fixed; top: -20px; z-index: 8; width: 9px; height: 13px;
+      opacity: .95; pointer-events: none; border-radius: 2px;
+      animation: confettiFall var(--fall-time, 3.4s) linear forwards;
+    }
+    @keyframes confettiFall { to { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(780deg); opacity: .1; } }
+
+    @media (max-width: 620px) {
+      .screen { padding: 22px 15px; }
+      .login-card { max-width: 390px; grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+      .photo-wrap { height: 205px; }
+      .photo-wrap img { object-position: center 38%; }
+      .keypad-area { padding: 0 8px 8px; }
+      .login-title { font-size: 25px; }
+      .key { min-height: 40px; }
+      .clock-date { margin-bottom: 22px; }
+      .clock-frame { min-width: 90vw; padding: 13px 10px 18px; }
+      .cake-scene { height: 285px; margin-top: 8px; }
+      .cake-svg { max-height: 285px; }
+      .birthday-subtitle { max-width: 300px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb one"></span><span class="orb two"></span><span class="orb three"></span>
+  </div>
+
+  <!-- 1. Màn hình nhập mật khẩu -->
+  <main>
+    <section class="screen active" id="loginScreen" aria-label="Nhập mật khẩu sinh nhật">
+      <div class="login-card">
+        <div class="photo-wrap">
+          <img src="assets/linh-photo.jpg" alt="Ảnh kỷ niệm" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(145deg,#e9c5dc,#d7c7ef)';" />
+          <span class="photo-caption">a little memory ♡</span>
+        </div>
+        <div class="keypad-area">
+          <div class="eyebrow">a tiny birthday surprise</div>
+          <h1 class="login-title">Hãy nhập ngày sinh của công chúa</h1>
+          <p class="login-sub">Một bí mật nhỏ đang chờ Linh mở ra ✨</p>
+          <div class="password-display" id="passwordDisplay" aria-label="Mật khẩu gồm bốn chữ số">
+            <span>○</span><span>○</span><span>○</span><span>○</span>
+          </div>
+          <div class="keypad" id="keypad">
+            <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+            <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+            <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+            <button class="key action" data-key="clear">Xóa</button><button class="key" data-key="0">0</button><button class="key action" data-key="back">⌫</button>
+            <button class="key enter" data-key="enter" style="grid-column: 1 / -1;">Mở món quà ♡</button>
+          </div>
+          <div class="login-message" id="loginMessage" aria-live="polite"></div>
+          <div class="tiny-note">Gợi ý: ngày đặc biệt của Linh có 4 chữ số</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Đồng hồ chuyển đến 00:00 -->
+    <section class="screen" id="clockScreen" aria-label="Khoảnh khắc giao ngày">
+      <div class="clock-content">
+        <p class="clock-date" id="clockDate">Thứ Tư, Ngày 9 Tháng 12, Năm 2026</p>
+        <div class="clock-frame" id="clockFrame"><span id="clockTime">00:00</span></div>
+        <p class="clock-caption">Một ngày đặc biệt sắp bắt đầu ♡</p>
+        <div class="clock-line"><span id="clockProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- 3. Bánh kem và nến -->
+    <section class="screen" id="birthdayScreen" aria-label="Bánh sinh nhật của Linh">
+      <div class="birthday-content">
+        <p class="birthday-kicker">the day is all yours</p>
+        <h1 class="birthday-title">Happy Birthday, Linh!</h1>
+        <p class="birthday-subtitle">Chúc cô bạn đáng quý của chúng ta có một ngày thật ngọt ngào 💗</p>
+
+        <div class="cake-scene" id="cakeScene">
+          <div class="cake-glow"></div>
+          <svg class="cake-svg" viewBox="0 0 520 350" role="img" aria-label="Bánh kem sinh nhật màu hồng với năm ngọn nến đang cháy">
+            <defs>
+              <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfc9e8"/></linearGradient>
+              <linearGradient id="cakeSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9ed"/><stop offset=".52" stop-color="#f1afd4"/><stop offset="1" stop-color="#d98cba"/></linearGradient>
+              <linearGradient id="topCream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8fd"/><stop offset="1" stop-color="#f4c9e4"/></linearGradient>
+              <linearGradient id="bottomSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9c6e2"/><stop offset="1" stop-color="#d985b8"/></linearGradient>
+              <linearGradient id="flameFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9bd"/><stop offset=".55" stop-color="#ffb54d"/><stop offset="1" stop-color="#fa6c72"/></linearGradient>
+              <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="260" cy="305" rx="175" ry="17" fill="#b68ebd" opacity=".19"/>
+            <path d="M91 280 Q260 317 429 280 L410 302 Q260 332 110 302Z" fill="url(#plate)" stroke="#d4badc" stroke-width="2"/>
+            <ellipse cx="260" cy="280" rx="169" ry="23" fill="#fff8ff" stroke="#d9c5e2" stroke-width="2"/>
+            <!-- lower tier -->
+            <path d="M120 218 Q260 194 400 218 L400 278 Q260 310 120 278Z" fill="url(#bottomSide)" stroke="#d58ab7" stroke-width="2"/>
+            <ellipse cx="260" cy="218" rx="140" ry="28" fill="#fff0f9" stroke="#e6a8ce" stroke-width="2"/>
+            <path d="M120 218 C145 239 154 222 176 234 C196 246 205 225 226 237 C246 250 260 226 280 237 C303 249 317 225 338 237 C360 249 377 226 400 218 L400 239 C378 251 361 264 340 249 C319 235 302 261 280 249 C258 237 245 262 225 249 C204 237 194 259 174 246 C153 234 142 252 120 239Z" fill="#fff5fb" opacity=".94"/>
+            <!-- upper tier -->
+            <path d="M156 142 Q260 122 364 142 L364 211 Q260 237 156 211Z" fill="url(#cakeSide)" stroke="#d68bb9" stroke-width="2"/>
+            <ellipse cx="260" cy="143" rx="104" ry="22" fill="url(#topCream)" stroke="#e6b6d7" stroke-width="2"/>
+            <path d="M156 143 C175 159 187 143 202 155 C218 168 230 146 245 157 C262 170 276 146 292 157 C309 169 322 145 338 156 C348 163 356 151 364 143 L364 161 C348 175 340 182 325 170 C309 158 297 179 281 170 C264 160 252 182 236 171 C220 160 207 181 191 170 C175 159 166 176 156 161Z" fill="#fffafd"/>
+            <text x="260" y="202" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#a85891">Linh</text>
+            <!-- tiny decorations -->
+            <g fill="#fff5fe" opacity=".95"><circle cx="150" cy="259" r="4"/><circle cx="182" cy="277" r="3"/><circle cx="216" cy="260" r="3.5"/><circle cx="305" cy="267" r="3.5"/><circle cx="350" cy="253" r="4"/><circle cx="378" cy="271" r="3"/></g>
+            <g fill="#bd77aa"><circle cx="172" cy="190" r="3"/><circle cx="345" cy="188" r="3"/><circle cx="195" cy="211" r="2.5"/><circle cx="326" cy="214" r="2.5"/></g>
+            <!-- candles -->
+            <g id="candles">
+              <g><rect x="204" y="91" width="13" height="48" rx="4" fill="#fff7b8" stroke="#e8bf80"/><path d="M204 104 L217 98 M204 119 L217 113 M204 134 L217 128" stroke="#ec9ec5" stroke-width="3"/><path class="flame" d="M210.5 87 C193 70 210 55 211 43 C228 61 226 75 210.5 87Z" fill="url(#flameFill)" filter="url(#softGlow)"/><path class="smoke" d="M211 45 C197 31 222 25 211 11" fill="none" stroke="#b9a9c2" stroke-width="3" stroke-linecap="round"/></g>
+              <g><rect x="230" y="82" width="13" height="57" rx="4" fill="#d9f3f0" stroke="#9fcac4"/><path d="M230 96 L243 90 M230 112 L243 106 M230 128 L243 122" stroke="#f1a8ca" stroke-width="3"/><path class="flame" d="M236.5 78 C219 61 236 46 237 34 C254 52 252 66 236.5 78Z" fill="url(#flameFill)" filter="url(#softGlow)"/><path class="smoke" d="M237 36 C223 22 248 16 237 2" fill="none" stroke="#b9a9c2" stroke-width="3" stroke-linecap="round"/></g>
+              <g><rect x="256" y="77" width="13" height="62" rx="4" fill="#fff7b8" stroke="#e8bf80"/><path d="M256 91 L269 85 M256 108 L269 102 M256 125 L269 119" stroke="#ec9ec5" stroke-width="3"/><path class="flame" d="M262.5 73 C245 56 262 41 263 29 C280 47 278 61 262.5 73Z" fill="url(#flameFill)" filter="url(#softGlow)"/><path class="smoke" d="M263 31 C249 17 274 11 263 -3" fill="none" stroke="#b9a9c2" stroke-width="3" stroke-linecap="round"/></g>
+              <g><rect x="282" y="82" width="13" height="57" rx="4" fill="#d9f3f0" stroke="#9fcac4"/><path d="M282 96 L295 90 M282 112 L295 106 M282 128 L295 122" stroke="#f1a8ca" stroke-width="3"/><path class="flame" d="M288.5 78 C271 61 288 46 289 34 C306 52 304 66 288.5 78Z" fill="url(#flameFill)" filter="url(#softGlow)"/><path class="smoke" d="M289 36 C275 22 300 16 289 2" fill="none" stroke="#b9a9c2" stroke-width="3" stroke-linecap="round"/></g>
+              <g><rect x="308" y="91" width="13" height="48" rx="4" fill="#fff7b8" stroke="#e8bf80"/><path d="M308 104 L321 98 M308 119 L321 113 M308 134 L321 128" stroke="#ec9ec5" stroke-width="3"/><path class="flame" d="M314.5 87 C297 70 314 55 315 43 C332 61 330 75 314.5 87Z" fill="url(#flameFill)" filter="url(#softGlow)"/><path class="smoke" d="M315 45 C301 31 326 25 315 11" fill="none" stroke="#b9a9c2" stroke-width="3" stroke-linecap="round"/></g>
+            </g>
+            <g fill="#fff" opacity=".8"><path d="M100 173 l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/><path d="M416 145 l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/><path d="M389 94 l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+          </svg>
+        </div>
+
+        <button class="blow-button" id="blowButton">Bấm vào đây để thổi nến ✨</button>
+        <p class="blow-hint" id="blowHint">Nhắm mắt, ước một điều thật đẹp rồi <strong>thổi nến</strong> nhé!</p>
+
+        <div class="cake-after" id="cakeAfter">
+          <p class="wish-line">Điều ước đã được gửi đến vũ trụ! 💫</p>
+          <div class="letter-section show" id="letterSection">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở lá thư"></div>
+            <button class="open-letter" id="openLetter">Mở lá thư nhỏ này nhé ♡</button>
+            <article class="letter" id="letter">
+              <div class="letter-date">a little note for you · 09.11</div>
+              <h2>Gửi Linh,</h2>
+              <p>Chúc mừng sinh nhật Linh! 🎂</p>
+              <p>Chúc cậu bước sang tuổi mới luôn vui vẻ, khỏe mạnh, gặp thật nhiều may mắn và có thêm thật nhiều trải nghiệm đáng nhớ. Mong những dự định cậu đang ấp ủ đều sẽ dần thành hiện thực, những ngày mệt mỏi sẽ qua nhanh và mỗi ngày đều có ít nhất một điều khiến cậu mỉm cười.</p>
+              <p>Cảm ơn cậu vì đã là một người bạn đáng quý. Hôm nay hãy cứ tận hưởng ngày của mình, ăn bánh thật ngon, nhận thật nhiều lời chúc và nhớ rằng cậu xứng đáng với những điều tốt đẹp nhất nhé!</p>
+              <p class="letter-sign">Một người bạn gửi đến Linh ♡</p>
+            </article>
+          </div>
+          <button class="restart-button" id="restartButton">Xem lại từ đầu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===================== TÙY CHỈNH NHANH =====================
+    const CONFIG = {
+      password: '0911',
+      friendName: 'Linh',
+      clockAnimationMs: 7500
+    };
+    // ==========================================================
+
+    const screens = {
+      login: document.getElementById('loginScreen'),
+      clock: document.getElementById('clockScreen'),
+      birthday: document.getElementById('birthdayScreen')
+    };
+    const passwordDisplay = document.getElementById('passwordDisplay');
+    const loginMessage = document.getElementById('loginMessage');
+    const clockDate = document.getElementById('clockDate');
+    const clockTime = document.getElementById('clockTime');
+    const clockFrame = document.getElementById('clockFrame');
+    const clockProgress = document.getElementById('clockProgress');
+    const cakeScene = document.getElementById('cakeScene');
+    const blowButton = document.getElementById('blowButton');
+    const blowHint = document.getElementById('blowHint');
+    const cakeAfter = document.getElementById('cakeAfter');
+    const openLetter = document.getElementById('openLetter');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const restartButton = document.getElementById('restartButton');
+    document.querySelector('.birthday-title').textContent = `Happy Birthday, ${CONFIG.friendName}!`;
+    document.querySelector('.cake-svg text').textContent = CONFIG.friendName;
+    document.querySelector('.letter h2').textContent = `Gửi ${CONFIG.friendName},`;
+    let entered = '';
+    let clockTimer = null;
+    let clockTimeout = null;
+    let candlesBlown = false;
+
+    // Sao lấp lánh nền.
+    for (let i = 0; i < 27; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'sparkle';
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      dot.style.animationDelay = `${Math.random() * 3}s`;
+      dot.style.transform = `scale(${.5 + Math.random()})`;
+      document.body.appendChild(dot);
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(screen => screen.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+
+    function renderPassword() {
+      passwordDisplay.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const dot = document.createElement('span');
+        dot.textContent = i < entered.length ? '●' : '○';
+        dot.style.color = i < entered.length ? '#b56d9d' : '#e8cddd';
+        passwordDisplay.appendChild(dot);
+      }
+    }
+
+    function resetPassword() {
+      entered = '';
+      renderPassword();
+      loginMessage.textContent = '';
+      passwordDisplay.classList.remove('error');
+    }
+
+    function pressKey(key) {
+      if (key === 'clear') { resetPassword(); return; }
+      if (key === 'back') { entered = entered.slice(0, -1); renderPassword(); return; }
+      if (key === 'enter') { checkPassword(); return; }
+      if (!/^\d$/.test(key) || entered.length >= 4) return;
+      entered += key;
+      renderPassword();
+      if (entered.length === 4) window.setTimeout(checkPassword, 180);
+    }
+
+    document.getElementById('keypad').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-key]');
+      if (button) pressKey(button.dataset.key);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!screens.login.classList.contains('active')) return;
+      if (/^\d$/.test(event.key)) pressKey(event.key);
+      else if (event.key === 'Backspace') pressKey('back');
+      else if (event.key === 'Escape') pressKey('clear');
+      else if (event.key === 'Enter') pressKey('enter');
+    });
+
+    function checkPassword() {
+      if (entered === CONFIG.password) {
+        loginMessage.textContent = 'Mật khẩu chính xác! Món quà đang mở ra… ♡';
+        window.setTimeout(startMidnight, 450);
+      } else {
+        loginMessage.textContent = 'Chưa đúng rồi, thử lại nhé!';
+        passwordDisplay.classList.remove('error');
+        void passwordDisplay.offsetWidth;
+        passwordDisplay.classList.add('error');
+        window.setTimeout(resetPassword, 650);
+      }
+    }
+
+    function capitalized(text) { return text.charAt(0).toLocaleUpperCase('vi-VN') + text.slice(1); }
+    function dateLabel(date) {
+      const weekday = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(date);
+      return `${capitalized(weekday)}, Ngày ${date.getDate()} Tháng ${date.getMonth() + 1}, Năm ${date.getFullYear()}`;
+    }
+    function timeLabel(date) {
+      return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function startMidnight() {
+      showScreen('clock');
+      const start = Date.now();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+      const end = midnight.getTime();
+      const duration = CONFIG.clockAnimationMs;
+      clockProgress.style.animationDuration = `${duration}ms`;
+      clockProgress.classList.remove('run');
+      void clockProgress.offsetWidth;
+      clockProgress.classList.add('run');
+
+      if (clockTimer) clearInterval(clockTimer);
+      if (clockTimeout) clearTimeout(clockTimeout);
+      clockTimer = window.setInterval(() => {
+        const elapsed = Math.min(Date.now() - start, duration);
+        const ratio = elapsed / duration;
+        const virtualDate = new Date(start + (end - start) * ratio);
+        clockDate.textContent = dateLabel(virtualDate);
+        clockTime.textContent = timeLabel(virtualDate);
+        clockFrame.classList.remove('tick');
+        void clockFrame.offsetWidth;
+        clockFrame.classList.add('tick');
+        if (elapsed >= duration) {
+          clearInterval(clockTimer);
+          clockTime.textContent = '00:00';
+          clockDate.textContent = dateLabel(midnight);
+          clockFrame.classList.add('clock-fade');
+          clockTimeout = window.setTimeout(() => {
+            showScreen('birthday');
+            clockFrame.classList.remove('clock-fade');
+          }, 850);
+        }
+      }, 55);
+    }
+
+    function makeConfetti() {
+      const colors = ['#f49ac2', '#b99be7', '#ffd77d', '#9fd9cf', '#fff', '#df8ac0'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--fall-time', `${2.6 + Math.random() * 2.5}s`);
+        piece.style.setProperty('--drift', `${-100 + Math.random() * 200}px`);
+        piece.style.animationDelay = `${Math.random() * .75}s`;
+        piece.style.width = `${5 + Math.random() * 7}px`;
+        piece.style.height = `${8 + Math.random() * 9}px`;
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 6000);
+      }
+    }
+
+    blowButton.addEventListener('click', () => {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      cakeScene.classList.add('candles-out');
+      blowButton.disabled = true;
+      blowButton.style.opacity = '.65';
+      blowButton.textContent = 'Nến đã tắt rồi! ♡';
+      blowHint.textContent = 'Chúc mọi điều ước của Linh đều trở thành sự thật!';
+      makeConfetti();
+      window.setTimeout(() => cakeAfter.classList.add('show'), 650);
+    });
+
+    function revealLetter() {
+      letter.classList.add('open');
+      openLetter.textContent = 'Lá thư dành riêng cho Linh ♡';
+      openLetter.disabled = true;
+      openLetter.style.opacity = '.65';
+      letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    openLetter.addEventListener('click', revealLetter);
+    envelope.addEventListener('click', revealLetter);
+    envelope.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealLetter(); }
+    });
+
+    restartButton.addEventListener('click', () => {
+      if (clockTimer) clearInterval(clockTimer);
+      if (clockTimeout) clearTimeout(clockTimeout);
+      candlesBlown = false;
+      cakeScene.classList.remove('candles-out');
+      blowButton.disabled = false;
+      blowButton.style.opacity = '1';
+      blowButton.textContent = 'Bấm vào đây để thổi nến ✨';
+      blowHint.innerHTML = 'Nhắm mắt, ước một điều thật đẹp rồi <strong>thổi nến</strong> nhé!';
+      cakeAfter.classList.remove('show');
+      letter.classList.remove('open');
+      openLetter.disabled = false;
+      openLetter.style.opacity = '1';
+      openLetter.textContent = 'Mở lá thư nhỏ này nhé ♡';
+      resetPassword();
+      showScreen('login');
+    });
+
+    renderPassword();
+  </script>
+</body>
+</html>
