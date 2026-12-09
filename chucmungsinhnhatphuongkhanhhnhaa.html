@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phương Khanhhh • Birthday Wonderland</title>
+<meta name="theme-color" content="#fff2e9">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ee6f9b;--deep:#b84370;--cream:#fff7ec;--mint:#c9f0df;--ink:#75465a;--yellow:#ffd96d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Nunito',sans-serif;color:var(--ink)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 20% 15%,#fff 0 2%,transparent 22%),radial-gradient(ellipse at 82% 72%,#ffe0ed 0 1%,transparent 25%),linear-gradient(135deg,#fff7e9,#ffeaf2 55%,#e9f8f1)}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cloud{position:absolute;font-size:clamp(45px,8vw,90px);filter:drop-shadow(0 8px 10px #b4a2b533);opacity:.65;animation:float 8s ease-in-out infinite}
+.cloud.c1{top:8%;left:4%}.cloud.c2{top:20%;right:5%;animation-delay:-3s}.cloud.c3{bottom:7%;left:10%;animation-delay:-5s}.cloud.c4{bottom:18%;right:7%;font-size:60px}
+.spark{position:absolute;color:#f2c55c;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes float{50%{transform:translate(15px,-13px) rotate(4deg)}}@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(30deg)}}
+#app{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:26px 14px}
+.screen{display:none;width:min(760px,100%);text-align:center;animation:arrive .65s cubic-bezier(.2,.8,.2,1) both}
+.screen.active{display:block}@keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Baloo 2',cursive;margin:0;color:var(--pink);font-weight:800;text-shadow:0 2px #fff}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05}h2{font-size:clamp(1.8rem,5vw,2.7rem)}
+.sub{font-weight:800;margin:10px 0 22px;color:#916276}
+.panel{background:#ffffffc9;border:2px solid #fff;box-shadow:0 16px 45px #b76b8b20,inset 0 0 0 1px #f5d9e4;border-radius:28px;padding:clamp(18px,4vw,30px);backdrop-filter:blur(9px)}
+.primary,.secondary{border-radius:999px;padding:12px 24px;font-weight:900;box-shadow:0 5px 0 #b94e76,0 9px 20px #db779633;transition:.2s}
+.primary{background:linear-gradient(135deg,#ff8eb3,#e95791);color:white}.primary:hover{transform:translateY(-3px);filter:saturate(1.12)}
+.secondary{background:#fff1b9;color:#805b38;box-shadow:0 5px 0 #e7c46a}
+.small{font-size:.86rem;color:#a77e8f;margin-top:12px}
+.pinbox{max-width:330px;margin:20px auto 0}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:0 0 15px}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:#f5d2df;border:2px solid white;box-shadow:0 1px 4px #b76b8b44}
+.pin-dot.filled{background:var(--pink);transform:scale(1.13)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.key{background:linear-gradient(145deg,#fff,#fceaf1);border:1px solid #f5d4e1;border-radius:16px;padding:13px;font-weight:900;color:#8a5a70;box-shadow:0 4px 0 #e9c5d4}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #e9c5d4}
+.error{min-height:22px;color:#d64c73;font-weight:800}
+.gift{font-size:clamp(110px,24vw,190px);display:inline-block;filter:drop-shadow(0 15px 8px #a85a6a28);animation:bob 2.2s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes bob{50%{transform:translateY(-13px) rotate(3deg)}}
+.bunny{font-size:clamp(100px,22vw,170px);display:inline-block;animation:bunnyHop 1.2s ease-in-out infinite}
+@keyframes bunnyHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+.letter{max-width:630px;margin:20px auto;background:#f1fff7;border:2px solid white;border-radius:22px;padding:24px;text-align:left;line-height:1.8;box-shadow:0 12px 30px #9cceba35}
+.letter p{margin:0 0 10px}.letter .sign{text-align:right;font-weight:900;color:var(--deep);margin-top:16px}
+.choice-wrap{position:relative;display:block;width:min(430px,100%);height:150px;margin:18px auto 0;overflow:hidden;border-radius:22px}.choice-wrap #yesBtn{position:absolute;z-index:2;left:50%;top:5px;transform:translateX(-50%);white-space:nowrap}.choice-wrap #yesBtn:hover{transform:translateX(-50%) translateY(-3px)}
+#noBtn{background:#fff;color:#d45c86;border:2px solid #f6bfd2;border-radius:999px;padding:11px 24px;font-weight:900;box-shadow:0 4px 0 #edcada;position:absolute;left:50%;top:88px;transform:translateX(-50%);white-space:nowrap;z-index:1;transition:left .13s ease,top .13s ease}
+.cake-area{position:relative;margin:22px auto 14px;width:min(410px,90vw);padding-top:30px}
+.cake{position:relative;margin:0 auto;width:min(350px,85vw);height:190px;background:linear-gradient(#ffc66d 0 18%,#f5a23e 18% 100%);border:5px solid #fff1ce;border-radius:35px 35px 26px 26px;box-shadow:0 14px 0 #d77d37,0 22px 28px #a85a6a25;overflow:visible}
+.icing{position:absolute;top:-18px;left:-5px;right:-5px;height:66px;background:#fff0b8;border:5px solid #fff8dc;border-radius:45% 45% 25px 25px;box-shadow:inset 0 -6px #f4d48a}
+.icing:after{content:"";position:absolute;left:15%;right:13%;bottom:-17px;height:27px;background:radial-gradient(circle at 12px 0,#fff0b8 0 15px,transparent 16px) 0 0/48px 28px repeat-x}
+.cake-line{position:absolute;top:92px;left:0;right:0;height:12px;background:#fff2cb;opacity:.9}
+.candles{position:absolute;top:-65px;left:12px;right:12px;display:grid;grid-template-columns:repeat(15,1fr);gap:3px;z-index:3}
+.candle{height:53px;width:12px;margin:auto;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 5px,#f47ca5 5px 10px);position:relative;cursor:pointer;transition:.2s}
+.candle.lit:before{content:"";position:absolute;top:-19px;left:1px;width:10px;height:17px;border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 50% 70%,#fff7a8 0 20%,#ffb83d 45%,#ff7b3e 75%);filter:drop-shadow(0 0 7px #ffb53d);animation:flame .5s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scale(.8) rotate(7deg)}}
+.candle.lit:after{content:"";position:absolute;top:-25px;left:5px;width:2px;height:9px;background:#9e8a80;opacity:.7}
+.counter{font-weight:900;background:#fff;border:2px solid #f7d8e3;border-radius:999px;padding:8px 16px;display:inline-block;margin:4px 0 12px}
+.wish-screen{background:radial-gradient(ellipse at 50% 20%,#39226d,#160e3d 65%,#090923);border-radius:30px;padding:clamp(25px,5vw,50px);color:#fff;box-shadow:0 20px 60px #160e3d55;overflow:hidden}
+.wish-screen h2{color:#ffe3ef}.wish-screen .sub{color:#d8c9ff}
+textarea{width:min(500px,100%);min-height:90px;border-radius:18px;border:2px solid #f5d5e4;padding:13px;color:#76566d;resize:vertical;outline:none}
+.sky-night{position:fixed;inset:0;background:radial-gradient(circle at 20% 25%,#35236c,#130d35 60%,#080820);z-index:-1}
+.wish-star{position:absolute;font-size:18px;animation:shoot 2.4s ease-in forwards;pointer-events:none}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90vh) scale(.2)}}
+.final-card{max-width:650px;margin:20px auto;background:#fffaf5;border-radius:26px;padding:clamp(20px,5vw,36px);line-height:1.8;text-align:left;box-shadow:0 15px 45px #0002;border:3px solid white}
+.final-card h2{text-align:center}.final-card .signature{text-align:right;color:var(--deep);font-weight:900;margin-top:20px}
+.confetti{position:fixed;top:-20px;z-index:20;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
+@media(max-width:450px){.panel{border-radius:23px}.key{padding:12px 8px}.cake{height:165px}.cake-line{top:80px}.candles{gap:3px}}
+</style>
+</head>
+<body>
+<div id="sky"><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div><div class="cloud c4">☁️</div></div>
+<div id="app">
+<section class="screen active" id="login">
+  <div style="font-size:64px;animation:bob 3s infinite">🐰🎀</div>
+  <h1>Đảo Kẹo Của Khanhhh</h1><p class="sub">Thỏ ngố đang giữ một món quà bí mật nè!</p>
+  <div class="panel pinbox">
+    <div class="pin-dots" id="dots"><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i></div>
+    <div class="keypad" id="keypad">
+      <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+      <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+      <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+      <button class="key" data-action="clear">⌫</button><button class="key">0</button><button class="key" data-action="enter">💗</button>
+    </div><div class="error" id="pinError"></div>
+    <div class="small">Mật khẩu bí mật gồm 4 chữ số ✨</div>
+  </div>
+</section>
+
+<section class="screen" id="giftScreen">
+  <h1>Một món quà dành cho Khanhhh!</h1><p class="sub">Chạm vào hộp quà để mở nhé 🎁</p>
+  <div class="gift" id="gift">🎁</div>
+  <p class="small">Thỏ ngố đã chuẩn bị rất lâu đó!</p>
+</section>
+
+<section class="screen" id="bunnyScreen">
+  <div class="bunny">🐰</div>
+  <h1>Chúc mừng sinh nhật 15 tuổi!</h1>
+  <p class="sub">09 tháng 12, 2011 · Hôm nay là ngày của Phương Khanhhh 🎂</p>
+  <div class="letter">
+    <p>Gửi Phương Khanhhh,</p>
+    <p>Chúc mừng sinh nhật phuong Khanhhh! Vậy là hôm nay bạn đã bước sang tuổi 15 rồi đó. Chúc bạn luôn vui vẻ, mạnh khỏe, học tập thật tốt và mỗi ngày đều có thật nhiều điều dễ thương ghé thăm.</p>
+    <p>Mong rằng tuổi mới sẽ mang đến cho bạn nhiều trải nghiệm đáng nhớ, những người bạn tốt, nhiều tiếng cười và đủ can đảm để theo đuổi những điều mình thích. Dù có ngày vui hay ngày hơi mệt, hãy nhớ rằng bạn luôn xứng đáng với những điều tốt đẹp nhé!</p>
+    <p>Thỏ ngố còn chuẩn bị một bất ngờ nữa. Đi cùng mình đến lò bánh nha? 🐾</p>
+    <p class="sign">Thân gửi,<br>Thỏ ngố 🐰</p>
+  </div>
+  <h2>Khanhhh có muốn vào lò bánh của mình không?</h2>
+  <div class="choice-wrap"><button class="primary" id="yesBtn">Có chứ! 💗</button><button id="noBtn">Không 🙈</button></div>
+  <p class="small">Gợi ý: chọn “Có” để bắt đầu nhiệm vụ sinh nhật!</p>
+</section>
+
+<section class="screen" id="bakery">
+  <div style="font-size:44px">🎈 🐰 🎈</div>
+  <h1>Lò bánh của Thỏ ngố</h1><p class="sub">Nhiệm vụ: thắp đủ 15 ngọn nến cho tuổi 15!</p>
+  <div class="counter" id="candleCount">Đã thắp: 0 / 15 🕯️</div>
+  <div class="cake-area"><div class="cake">
+    <div class="candles" id="candles"></div><div class="icing"></div><div class="cake-line"></div>
+  </div></div>
+  <div class="panel" style="max-width:510px;margin:25px auto 0">
+    <strong id="cakeHint">Giữ chuột hoặc ngón tay rồi kéo lướt qua các cây nến để thắp sáng cả bánh nhé!</strong>
+    <p class="small">Mỗi ngọn nến là một lời chúc tốt đẹp dành cho Khanhhh ✨</p>
+    <button class="primary" id="blowBtn" disabled>Thổi nến! 🌬️</button>
+  </div>
+</section>
+
+<section class="screen" id="wish">
+  <div class="wish-screen">
+    <div style="font-size:65px">🌙 ⭐ 🐰</div>
+    <h2>Ước một điều đi Khanhhh</h2>
+    <p class="sub">Hãy nghĩ về một điều ước thật đẹp trong tuổi 15 nhé.</p>
+    <textarea id="wishText" maxlength="220" placeholder="Điều ước của mình là... (có thể giữ bí mật)"></textarea><br><br>
+    <button class="secondary" id="releaseBtn">Thả lên trời ✨</button>
+    <p class="small" style="color:#d8c9ff">Điều ước sẽ bay lên bầu trời đêm...</p>
+  </div>
+</section>
+
+<section class="screen" id="final">
+  <div style="font-size:72px;animation:bob 2s infinite">🐰💌</div>
+  <h1>Một lá thư dành cho Khanhhh</h1>
+  <div class="final-card">
+    <h2>Gửi Phương Khanhhh 🌷</h2>
+    <p>Chúc mừng sinh nhật lần thứ 15 của bạn!</p>
+    <p>Mình là <b>binhsitink</b>, và mình đã làm món quà nhỏ này để gửi đến bạn trong ngày đặc biệt. Mình cũng muốn xin lỗi vì đã chuẩn bị món quà hơi muộn. Dù hơi trễ một chút, mình vẫn mong món quà nhỏ này có thể mang đến cho bạn một niềm vui thật dễ thương.</p>
+    <p>Chúc Khanhhh tuổi mới luôn bình an, tự tin, gặp nhiều may mắn và có thật nhiều kỷ niệm đẹp. Mong những dự định của bạn sẽ dần thành hiện thực, những khó khăn rồi cũng qua, và nụ cười sẽ luôn ở lại thật lâu.</p>
+    <p>Cảm ơn bạn vì đã ghé thăm “đảo kẹo” này. Chúc bạn có một ngày sinh nhật thật đáng nhớ nhé! 🎂💗</p>
+    <p class="signature">Thân mến,<br>binhsitink ✨</p>
+  </div>
+  <button class="primary" id="replayBtn">Xem lại món quà 🎀</button>
+</section>
+</div>
+<script>
+// ===== CHỈNH THÔNG TIN Ở ĐÂY =====
+const CONFIG = {
+  password: "0912",
+  friendName: "Phương Khanhhh",
+  birthday: "09/12/2011",
+  age: 15,
+  sender: "binhsitink"
+};
+// =================================
+const $=id=>document.getElementById(id);
+let pin="",lit=0;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function updateDots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('filled',i<pin.length));}
+function submitPin(){if(pin===CONFIG.password){$('pinError').textContent="Mở khóa thành công! 🐰";setTimeout(()=>show('giftScreen'),400)}else{$('pinError').textContent="Mật khẩu chưa đúng, thử lại nhé! 💗";pin="";updateDots();}}
+$('keypad').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.action==='clear'){pin=pin.slice(0,-1)}else if(b.dataset.action==='enter'){submitPin();return}else if(pin.length<4){pin+=b.textContent.trim()}updateDots();if(pin.length===4)setTimeout(submitPin,180)});
+document.addEventListener('keydown',e=>{if(!$('login').classList.contains('active'))return;if(/^[0-9]$/.test(e.key)&&pin.length<4){pin+=e.key;updateDots();if(pin.length===4)setTimeout(submitPin,180)}if(e.key==='Backspace'){pin=pin.slice(0,-1);updateDots()}});
+$('gift').addEventListener('click',()=>{ $('gift').textContent='🎁✨';burst(35);setTimeout(()=>{show('bunnyScreen');burst(22)},650)});
+$('yesBtn').onclick=()=>{show('bakery');burst(20)};
+const no=$('noBtn');
+function dodge(){
+  const wrap=no.parentElement, yes=$('yesBtn');
+  const w=wrap.clientWidth, h=wrap.clientHeight, nw=no.offsetWidth, nh=no.offsetHeight;
+  const yesRect={left:yes.offsetLeft-yes.offsetWidth*.12,right:yes.offsetLeft+yes.offsetWidth*1.12,top:yes.offsetTop-8,bottom:yes.offsetTop+yes.offsetHeight+12};
+  let spot=null;
+  for(let i=0;i<60;i++){
+    const left=Math.random()*Math.max(0,w-nw);
+    const top=65+Math.random()*Math.max(0,h-nh-65);
+    const overlaps=left<yesRect.right && left+nw>yesRect.left && top<yesRect.bottom && top+nh>yesRect.top;
+    if(!overlaps){spot={left,top};break;}
+  }
+  if(!spot){spot={left:Math.max(0,w-nw-4),top:Math.max(65,h-nh-4)};}
+  no.style.transform='none';no.style.left=spot.left+'px';no.style.top=spot.top+'px';
+}
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('click',dodge);
+no.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});
+function lightCandle(el){
+  if(!el || !el.classList.contains('candle') || el.classList.contains('lit'))return;
+  el.classList.add('lit');lit++;
+  $('candleCount').textContent=`Đã thắp: ${lit} / 15 🕯️`;
+  $('cakeHint').textContent=lit===15?'Tuyệt vời! 15 ngọn nến đã sáng rực. Sẵn sàng thổi nến chưa?':'Đã thắp '+lit+'/15 nến — cứ kéo lướt tiếp nhé!';
+  if(lit===15){$('blowBtn').disabled=false;$('blowBtn').style.opacity=1;burst(18)}
+}
+function buildCandles(){
+  const c=$('candles');c.innerHTML='';
+  for(let i=0;i<15;i++){let el=document.createElement('div');el.className='candle';el.title='Nến '+(i+1);c.appendChild(el)}
+}
+buildCandles();
+// Pointer-based drag: holding and sweeping across the candle row lights every candle passed.
+let draggingCandles=false;
+function candleAtPoint(x,y){const el=document.elementFromPoint(x,y);const candle=el&&el.closest?el.closest('.candle'):null;if(candle && $('candles').contains(candle))lightCandle(candle)}
+$('candles').addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.candle'))return;
+  draggingCandles=true;
+  $('candles').setPointerCapture?.(e.pointerId);
+  candleAtPoint(e.clientX,e.clientY);
+  e.preventDefault();
+});
+$('candles').addEventListener('pointermove',e=>{if(draggingCandles)candleAtPoint(e.clientX,e.clientY)});
+$('candles').addEventListener('pointerup',()=>{draggingCandles=false});
+$('candles').addEventListener('pointercancel',()=>{draggingCandles=false});
+document.addEventListener('pointerup',()=>{draggingCandles=false});
+$('blowBtn').onclick=()=>{document.querySelectorAll('.candle').forEach(c=>c.classList.remove('lit'));$('cakeHint').textContent='Phùùù! Tất cả nến đã tắt. Chúc mọi điều ước thành hiện thực! 💗';$('blowBtn').disabled=true;burst(55);setTimeout(()=>show('wish'),1800)};
+function burst(n){const icons=['💗','✨','🌸','⭐','🎀','🍬'];for(let i=0;i<n;i++){let el=document.createElement('span');el.className='confetti';el.textContent=icons[Math.floor(Math.random()*icons.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*17)+'px';el.style.animationDuration=(2+Math.random()*2.4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4800)}}
+$('releaseBtn').onclick=()=>{const night=document.createElement('div');night.className='sky-night';document.body.appendChild(night);for(let i=0;i<32;i++){let s=document.createElement('span');s.className='wish-star';s.textContent=['⭐','✨','💫','🌟'][i%4];s.style.left=Math.random()*100+'vw';s.style.bottom='-30px';s.style.setProperty('--dx',(Math.random()*180-90)+'px');s.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}$('releaseBtn').disabled=true;$('releaseBtn').textContent='Điều ước đã bay lên trời 💫';setTimeout(()=>{night.remove();show('final');burst(45)},3200)};
+$('replayBtn').onclick=()=>{pin='';lit=0;updateDots();$('pinError').textContent='';$('blowBtn').disabled=true;$('blowBtn').style.opacity=.5;$('candleCount').textContent='Đã thắp: 0 / 15 🕯️';$('cakeHint').textContent='Giữ chuột hoặc ngón tay rồi kéo lướt qua các cây nến để thắp sáng cả bánh nhé!';buildCandles();no.style.position='relative';no.style.left='';no.style.top='';$('wishText').value='';$('releaseBtn').disabled=false;$('releaseBtn').textContent='Thả lên trời ✨';show('login')};
+</script>
+</body></html>
